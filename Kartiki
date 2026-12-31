@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b2b">
+<title>A little New Year surprise</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,serif}
+body{min-height:100vh;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 50% 55%,#343b9a 0%,#171c59 38%,#080b2b 78%);display:grid;place-items:center}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.7;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
+.lantern{position:relative;width:116px;height:145px;margin:0 auto 28px;cursor:pointer;border:0;background:linear-gradient(110deg,#ffb64c,#ffe5a0 48%,#f49a32);border-radius:45% 45% 18% 18% / 20% 20% 15% 15%;box-shadow:0 0 28px #ffb94c,0 0 90px #ffb94c88;animation:float 3s ease-in-out infinite}
+.lantern:before{content:"";position:absolute;left:12px;right:12px;top:10px;height:5px;border-radius:50%;background:#ffefb7}
+.lantern:after{content:"";position:absolute;bottom:-7px;left:20px;right:20px;height:13px;border-radius:50%;border-bottom:4px solid #ffcf72;box-shadow:0 8px 20px #ffb64c}
+.heart{font-family:Arial,sans-serif;font-size:36px;color:#e85b42;text-shadow:0 2px 8px #c74c3a55;position:absolute;inset:45px 0 auto;text-align:center}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(2deg)}}
+.wrap{position:relative;z-index:1;text-align:center;width:min(92vw,520px);padding:28px 22px}
+.kicker{font:600 12px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#d9dcff}
+h1{font-size:clamp(27px,7vw,42px);font-weight:normal;margin:12px 0 10px;text-shadow:0 3px 18px #0006}
+.hint{font:15px Arial,sans-serif;color:#e0e2ff}
+.letter{display:none;margin:22px auto 0;padding:25px 23px;max-width:460px;text-align:left;line-height:1.7;color:#453044;background:linear-gradient(145deg,#fff9e9,#ffe9cf);border-radius:16px;box-shadow:0 15px 60px #0007;animation:appear .8s ease both}
+.letter h2{text-align:center;font-weight:normal;margin:0 0 14px;color:#9b4260}
+.letter p{margin:0 0 12px}.sign{text-align:right;margin-top:16px;font-style:italic}
+.open .letter{display:block}.open .hint,.open .kicker{display:none}.open .lantern{transform:scale(.86);animation:none}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+button:focus-visible{outline:3px solid white;outline-offset:6px}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div>
+<main class="wrap" id="scene">
+<div class="kicker">A little surprise for you</div>
+<h1>For Kartiki ✨</h1>
+<button class="lantern" id="lantern" aria-label="Open your New Year surprise"><span class="heart">♥</span></button>
+<div class="hint">Tap the glowing lantern to open your letter</div>
+<section class="letter" aria-live="polite">
+<h2>Happy New Year, Kartiki ❤️</h2>
+<p>As this new year begins, I just want you to know how grateful I am that you are part of my life.</p>
+<p>Thank you for the little moments, the silly laughs, the hugs, and all the memories that made this year special. I hope 2027 brings you happiness, confidence, good health, and countless reasons to smile.</p>
+<p>I don't know exactly what every day ahead will look like, but I hope we keep learning, growing, supporting each other, and making beautiful memories along the way.</p>
+<p>Whatever this year brings, I’m wishing you the very best — today and always.</p>
+<p class="sign">With lots of love,<br>Me 🤍</p>
+</section>
+</main>
+<script>
+const sky=document.getElementById('sky');
+for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*3)+'s';s.style.opacity=(.25+Math.random()*.7);sky.appendChild(s)}
+document.getElementById('lantern').addEventListener('click',()=>document.getElementById('scene').classList.add('open'));
+</script>
+</body>
+</html>
